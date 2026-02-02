@@ -1,7 +1,7 @@
 import { defineMiddlewares, validateAndTransformBody } from "@medusajs/framework/http"
 import { PostAdminCreateBrand } from "./admin/brands/validators"
-import { PostAdminCreateProductBrand } from "./admin/products/validators"
-import { z } from "zod"
+// import { PostAdminCreateProductBrand } from "./admin/products/validators" 
+// import { z } from "zod"
 
 export default defineMiddlewares({
   routes: [
@@ -12,6 +12,8 @@ export default defineMiddlewares({
         validateAndTransformBody(PostAdminCreateBrand),
       ],
     },
+    // COMMENT OUT THIS ENTIRE BLOCK
+    /*
     {
       matcher: "/admin/products",
       method: "POST",
@@ -19,9 +21,10 @@ export default defineMiddlewares({
         validateAndTransformBody(
           z.object({
             additional_data: PostAdminCreateProductBrand.optional(),
-          })
+          }).passthrough()
         ),
       ],
     },
+    */
   ],
 })
